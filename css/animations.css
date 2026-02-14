@@ -1,0 +1,101 @@
+/* ============================================
+   Additional Animations
+   ============================================ */
+
+/* Floating particles effect for cards */
+@keyframes floatParticle {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-60px) rotate(180deg); opacity: 0; }
+}
+
+/* Score pop animation */
+@keyframes scorePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); color: var(--accent); }
+    100% { transform: scale(1); }
+}
+
+.score-pop {
+    animation: scorePop 0.4s ease;
+}
+
+/* XP float up */
+@keyframes xpFloat {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-40px); }
+}
+
+.xp-float {
+    position: absolute;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--accent);
+    pointer-events: none;
+    animation: xpFloat 1s ease forwards;
+}
+
+/* Card entrance stagger */
+@keyframes cardSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card-animate {
+    animation: cardSlideUp 0.4s ease-out both;
+}
+
+.card-animate:nth-child(1) { animation-delay: 0.05s; }
+.card-animate:nth-child(2) { animation-delay: 0.1s; }
+.card-animate:nth-child(3) { animation-delay: 0.15s; }
+.card-animate:nth-child(4) { animation-delay: 0.2s; }
+.card-animate:nth-child(5) { animation-delay: 0.25s; }
+.card-animate:nth-child(6) { animation-delay: 0.3s; }
+
+/* Timer warning pulse */
+@keyframes timerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+.timer-warning {
+    animation: timerPulse 0.5s ease infinite;
+}
+
+/* Streak fire animation */
+@keyframes fireGlow {
+    0%, 100% { text-shadow: 0 0 5px rgba(245, 158, 11, 0.5); }
+    50% { text-shadow: 0 0 15px rgba(245, 158, 11, 0.8), 0 0 25px rgba(239, 68, 68, 0.4); }
+}
+
+.streak-active .streak-fire {
+    animation: fireGlow 1s ease infinite;
+}
+
+/* Level up animation */
+@keyframes levelUp {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    50% { transform: scale(1); box-shadow: 0 0 40px rgba(108, 99, 255, 0.6); }
+    100% { transform: scale(1); box-shadow: none; }
+}
+
+.level-up-animation {
+    animation: levelUp 0.8s ease;
+}
+
+/* Answer reveal cascade */
+@keyframes answerReveal {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.answer-reveal {
+    animation: answerReveal 0.3s ease both;
+}
+
+.answer-reveal:nth-child(1) { animation-delay: 0.05s; }
+.answer-reveal:nth-child(2) { animation-delay: 0.1s; }
+.answer-reveal:nth-child(3) { animation-delay: 0.15s; }
+.answer-reveal:nth-child(4) { animation-delay: 0.2s; }

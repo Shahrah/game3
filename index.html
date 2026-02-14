@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم المعرفة - لعبة تعليمية تفاعلية</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Main App Container -->
+    <div id="app">
+
+        <!-- ========== SPLASH SCREEN ========== -->
+        <section id="splash-screen" class="screen active">
+            <div class="splash-content">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 120 120" class="logo-svg">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6C63FF"/>
+                                    <stop offset="100%" style="stop-color:#3B82F6"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="60" cy="60" r="55" fill="url(#logoGrad)" opacity="0.15"/>
+                            <circle cx="60" cy="60" r="40" fill="url(#logoGrad)" opacity="0.3"/>
+                            <text x="60" y="72" text-anchor="middle" fill="url(#logoGrad)" font-size="45">🎓</text>
+                        </svg>
+                    </div>
+                    <h1 class="app-title">عالم المعرفة</h1>
+                    <p class="app-subtitle">رحلتك التعليمية التفاعلية في الرياضيات والعلوم</p>
+                </div>
+                <button class="btn btn-primary btn-lg pulse-animation" onclick="App.showScreen('home-screen')">
+                    <span>ابدأ الرحلة</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== HOME SCREEN ========== -->
+        <section id="home-screen" class="screen">
+            <!-- Top Navigation Bar -->
+            <nav class="top-nav">
+                <div class="nav-brand">
+                    <span class="nav-logo">🎓</span>
+                    <span class="nav-title">عالم المعرفة</span>
+                </div>
+                <div class="nav-stats">
+                    <div class="stat-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <span id="total-stars">0</span>
+                    </div>
+                    <div class="stat-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        <span id="total-xp">0</span>
+                        <span class="stat-label">XP</span>
+                    </div>
+                    <div class="stat-badge streak-badge">
+                        <span class="streak-fire">🔥</span>
+                        <span id="streak-count">0</span>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Player Level Bar -->
+            <div class="level-bar-container">
+                <div class="level-info">
+                    <span class="level-label">المستوى <span id="player-level">1</span></span>
+                    <span class="level-title" id="player-title">مبتدئ</span>
+                </div>
+                <div class="level-progress">
+                    <div class="level-progress-fill" id="level-progress-fill" style="width: 0%"></div>
+                </div>
+                <span class="level-xp-text"><span id="current-xp">0</span> / <span id="next-level-xp">100</span> XP</span>
+            </div>
+
+            <!-- Subject Cards -->
+            <div class="section-header">
+                <h2>اختر المادة</h2>
+                <p>اختر المادة التي تريد التدرب عليها</p>
+            </div>
+
+            <div class="subject-cards">
+                <div class="subject-card math-card" onclick="App.selectSubject('math')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">
+                        <div class="icon-bg math-bg">
+                            <span>📐</span>
+                        </div>
+                    </div>
+                    <h3>الرياضيات</h3>
+                    <p>الجبر، الهندسة، التفاضل والتكامل</p>
+                    <div class="card-progress">
+                        <div class="card-progress-bar">
+                            <div class="card-progress-fill" id="math-progress" style="width: 0%"></div>
+                        </div>
+                        <span class="card-progress-text" id="math-progress-text">0%</span>
+                    </div>
+                    <div class="card-stats">
+                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> <span id="math-completed">0</span> سؤال</span>
+                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span id="math-stars">0</span></span>
+                    </div>
+                </div>
+
+                <div class="subject-card science-card" onclick="App.selectSubject('science')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">
+                        <div class="icon-bg science-bg">
+                            <span>🔬</span>
+                        </div>
+                    </div>
+                    <h3>العلوم</h3>
+                    <p>الفيزياء، الكيمياء، الأحياء</p>
+                    <div class="card-progress">
+                        <div class="card-progress-bar">
+                            <div class="card-progress-fill" id="science-progress" style="width: 0%"></div>
+                        </div>
+                        <span class="card-progress-text" id="science-progress-text">0%</span>
+                    </div>
+                    <div class="card-stats">
+                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> <span id="science-completed">0</span> سؤال</span>
+                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span id="science-stars">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Challenge -->
+            <div class="daily-challenge" onclick="App.startDailyChallenge()">
+                <div class="challenge-decoration">
+                    <span class="challenge-emoji">⚡</span>
+                </div>
+                <div class="challenge-content">
+                    <h3>التحدي اليومي</h3>
+                    <p>أجب على 10 أسئلة متنوعة واكسب نقاط مضاعفة!</p>
+                </div>
+                <div class="challenge-reward">
+                    <span class="reward-amount">×2 XP</span>
+                </div>
+            </div>
+
+            <!-- Achievements Preview -->
+            <div class="section-header">
+                <h2>الإنجازات</h2>
+                <button class="btn-link" onclick="App.showScreen('achievements-screen')">عرض الكل</button>
+            </div>
+            <div class="achievements-row" id="achievements-preview">
+                <!-- Filled dynamically -->
+            </div>
+        </section>
+
+        <!-- ========== TOPIC SELECTION SCREEN ========== -->
+        <section id="topic-screen" class="screen">
+            <nav class="top-nav">
+                <button class="btn-back" onclick="App.showScreen('home-screen')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                    <span>رجوع</span>
+                </button>
+                <h2 class="nav-page-title" id="topic-screen-title">الرياضيات</h2>
+                <div style="width:80px"></div>
+            </nav>
+
+            <div class="topics-grid" id="topics-grid">
+                <!-- Filled dynamically -->
+            </div>
+        </section>
+
+        <!-- ========== DIFFICULTY SELECTION SCREEN ========== -->
+        <section id="difficulty-screen" class="screen">
+            <nav class="top-nav">
+                <button class="btn-back" onclick="App.showScreen('topic-screen')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                    <span>رجوع</span>
+                </button>
+                <h2 class="nav-page-title" id="difficulty-screen-title">اختر المستوى</h2>
+                <div style="width:80px"></div>
+            </nav>
+
+            <div class="difficulty-cards">
+                <div class="difficulty-card easy" onclick="App.selectDifficulty('easy')">
+                    <div class="diff-icon">🌱</div>
+                    <h3>سهل</h3>
+                    <p>أسئلة أساسية لبناء الثقة</p>
+                    <div class="diff-stars">
+                        <span class="star active">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <span class="diff-xp">+10 XP لكل سؤال</span>
+                </div>
+                <div class="difficulty-card medium" onclick="App.selectDifficulty('medium')">
+                    <div class="diff-icon">🔥</div>
+                    <h3>متوسط</h3>
+                    <p>تحدي يحتاج تركيز وتفكير</p>
+                    <div class="diff-stars">
+                        <span class="star active">★</span>
+                        <span class="star active">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <span class="diff-xp">+20 XP لكل سؤال</span>
+                </div>
+                <div class="difficulty-card hard" onclick="App.selectDifficulty('hard')">
+                    <div class="diff-icon">💎</div>
+                    <h3>صعب</h3>
+                    <p>للمتفوقين والمتميزين فقط</p>
+                    <div class="diff-stars">
+                        <span class="star active">★</span>
+                        <span class="star active">★</span>
+                        <span class="star active">★</span>
+                    </div>
+                    <span class="diff-xp">+30 XP لكل سؤال</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== GAME SCREEN ========== -->
+        <section id="game-screen" class="screen">
+            <nav class="game-nav">
+                <button class="btn-back" onclick="App.confirmExit()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+                <div class="game-info">
+                    <span class="game-subject-badge" id="game-subject-badge">الرياضيات</span>
+                    <span class="game-topic-badge" id="game-topic-badge">الجبر</span>
+                </div>
+                <div class="game-score" id="game-score">0</div>
+            </nav>
+
+            <!-- Progress Bar -->
+            <div class="game-progress-container">
+                <div class="game-progress-bar">
+                    <div class="game-progress-fill" id="game-progress-fill"></div>
+                </div>
+                <div class="game-progress-dots" id="game-progress-dots">
+                    <!-- Filled dynamically -->
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div class="timer-container" id="timer-container">
+                <svg class="timer-svg" viewBox="0 0 100 100">
+                    <circle class="timer-bg" cx="50" cy="50" r="45"/>
+                    <circle class="timer-fill" id="timer-fill" cx="50" cy="50" r="45"/>
+                </svg>
+                <span class="timer-text" id="timer-text">30</span>
+            </div>
+
+            <!-- Question Area -->
+            <div class="question-container" id="question-container">
+                <div class="question-number">السؤال <span id="question-current">1</span> من <span id="question-total">10</span></div>
+                <div class="question-text" id="question-text"></div>
+                <div class="question-hint" id="question-hint" style="display:none">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    <span id="hint-text"></span>
+                </div>
+            </div>
+
+            <!-- Answer Options -->
+            <div class="answers-container" id="answers-container">
+                <!-- Filled dynamically -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="game-actions">
+                <button class="btn-hint" id="btn-hint" onclick="App.showHint()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    تلميح
+                </button>
+                <button class="btn-skip" onclick="App.skipQuestion()">
+                    تخطي
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>
+                </button>
+            </div>
+
+            <!-- Feedback Overlay -->
+            <div class="feedback-overlay" id="feedback-overlay">
+                <div class="feedback-content" id="feedback-content">
+                    <div class="feedback-icon" id="feedback-icon"></div>
+                    <h3 id="feedback-title"></h3>
+                    <p id="feedback-explanation"></p>
+                    <button class="btn btn-primary" onclick="App.nextQuestion()">التالي</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== RESULTS SCREEN ========== -->
+        <section id="results-screen" class="screen">
+            <div class="results-content">
+                <div class="results-header">
+                    <div class="results-emoji" id="results-emoji">🏆</div>
+                    <h2 id="results-title">أحسنت!</h2>
+                    <p id="results-subtitle">لقد أنهيت الجولة</p>
+                </div>
+
+                <div class="results-stats">
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="result-correct">0</div>
+                        <div class="result-stat-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="result-accuracy">0%</div>
+                        <div class="result-stat-label">الدقة</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="result-xp">+0</div>
+                        <div class="result-stat-label">XP مكتسبة</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="result-time">0s</div>
+                        <div class="result-stat-label">الوقت</div>
+                    </div>
+                </div>
+
+                <div class="results-stars" id="results-stars">
+                    <span class="result-star">★</span>
+                    <span class="result-star">★</span>
+                    <span class="result-star">★</span>
+                </div>
+
+                <!-- XP Gained Animation -->
+                <div class="xp-gained" id="xp-gained" style="display:none">
+                    <span class="xp-gained-text">+<span id="xp-gained-amount">0</span> XP</span>
+                </div>
+
+                <!-- New Achievements -->
+                <div class="new-achievements" id="new-achievements" style="display:none">
+                    <h3>إنجازات جديدة! 🎉</h3>
+                    <div id="new-achievements-list"></div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-primary btn-lg" onclick="App.playAgain()">العب مرة أخرى</button>
+                    <button class="btn btn-secondary btn-lg" onclick="App.showScreen('home-screen')">القائمة الرئيسية</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ACHIEVEMENTS SCREEN ========== -->
+        <section id="achievements-screen" class="screen">
+            <nav class="top-nav">
+                <button class="btn-back" onclick="App.showScreen('home-screen')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                    <span>رجوع</span>
+                </button>
+                <h2 class="nav-page-title">الإنجازات</h2>
+                <div style="width:80px"></div>
+            </nav>
+            <div class="achievements-grid" id="achievements-grid">
+                <!-- Filled dynamically -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Audio Elements -->
+    <audio id="sound-correct" preload="auto"></audio>
+    <audio id="sound-wrong" preload="auto"></audio>
+    <audio id="sound-complete" preload="auto"></audio>
+
+    <script src="js/questions.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
