@@ -48,6 +48,8 @@
     --math-bg: rgba(108, 99, 255, 0.15);
     --science-color: #10B981;
     --science-bg: rgba(16, 185, 129, 0.15);
+    --arabic-color: #E11D48;
+    --arabic-bg: rgba(225, 29, 72, 0.15);
 }
 
 /* ---- Reset & Base ---- */
@@ -483,7 +485,7 @@ body {
    ============================================ */
 .subject-cards {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
     margin-bottom: 8px;
 }
@@ -523,6 +525,10 @@ body {
     background: radial-gradient(circle, rgba(16, 185, 129, 0.08), transparent 60%);
 }
 
+.arabic-card .card-glow {
+    background: radial-gradient(circle, rgba(225, 29, 72, 0.08), transparent 60%);
+}
+
 .subject-card:hover .card-glow {
     opacity: 1;
 }
@@ -533,6 +539,10 @@ body {
 
 .science-card:hover {
     box-shadow: 0 8px 32px rgba(16, 185, 129, 0.15);
+}
+
+.arabic-card:hover {
+    box-shadow: 0 8px 32px rgba(225, 29, 72, 0.15);
 }
 
 .card-icon {
@@ -555,6 +565,10 @@ body {
 
 .science-bg {
     background: var(--science-bg);
+}
+
+.arabic-bg {
+    background: var(--arabic-bg);
 }
 
 .subject-card h3 {
@@ -597,6 +611,10 @@ body {
 
 .science-card .card-progress-fill {
     background: linear-gradient(90deg, var(--success), var(--success-light));
+}
+
+.arabic-card .card-progress-fill {
+    background: linear-gradient(90deg, var(--arabic-color), #F43F5E);
 }
 
 .card-progress-text {

@@ -39,6 +39,7 @@ const App = (() => {
             totalCorrect: 0,
             mathCorrect: 0,
             scienceCorrect: 0,
+            arabicCorrect: 0,
             perfectRounds: 0,
             hardCompleted: 0,
             fastestAnswer: Infinity,
@@ -47,8 +48,10 @@ const App = (() => {
             achievements: [],
             mathQuestionsAnswered: 0,
             scienceQuestionsAnswered: 0,
+            arabicQuestionsAnswered: 0,
             mathTotalQuestions: 0,
-            scienceTotalQuestions: 0
+            scienceTotalQuestions: 0,
+            arabicTotalQuestions: 0
         }
     };
 
@@ -196,12 +199,16 @@ const App = (() => {
             document.getElementById('game-subject-badge').textContent = subjectData.name;
             document.getElementById('game-topic-badge').textContent = topicData.name;
 
+            const badgeEl = document.getElementById('game-subject-badge');
             if (state.selectedSubject === 'math') {
-                document.getElementById('game-subject-badge').style.background = 'var(--math-bg)';
-                document.getElementById('game-subject-badge').style.color = 'var(--primary-light)';
-            } else {
-                document.getElementById('game-subject-badge').style.background = 'var(--science-bg)';
-                document.getElementById('game-subject-badge').style.color = 'var(--success-light)';
+                badgeEl.style.background = 'var(--math-bg)';
+                badgeEl.style.color = 'var(--primary-light)';
+            } else if (state.selectedSubject === 'science') {
+                badgeEl.style.background = 'var(--science-bg)';
+                badgeEl.style.color = 'var(--success-light)';
+            } else if (state.selectedSubject === 'arabic') {
+                badgeEl.style.background = 'var(--arabic-bg)';
+                badgeEl.style.color = '#F43F5E';
             }
         } else {
             document.getElementById('game-subject-badge').textContent = 'تحدي يومي';
@@ -419,7 +426,8 @@ const App = (() => {
             // Track subject correct
             const subject = q.subject || state.selectedSubject;
             if (subject === 'math') state.player.mathCorrect++;
-            else state.player.scienceCorrect++;
+            else if (subject === 'science') state.player.scienceCorrect++;
+            else if (subject === 'arabic') state.player.arabicCorrect++;
 
             updateDot(state.currentQuestion, 'correct');
 
@@ -550,6 +558,9 @@ const App = (() => {
         } else if (state.selectedSubject === 'science') {
             state.player.scienceQuestionsAnswered += state.correctAnswers;
             state.player.scienceTotalQuestions += state.questions.length;
+        } else if (state.selectedSubject === 'arabic') {
+            state.player.arabicQuestionsAnswered += state.correctAnswers;
+            state.player.arabicTotalQuestions += state.questions.length;
         }
 
         // Level up check
@@ -734,7 +745,7 @@ const App = (() => {
         document.getElementById('math-progress').style.width = `${Math.min(mathPct, 100)}%`;
         document.getElementById('math-progress-text').textContent = `${Math.min(mathPct, 100)}%`;
         document.getElementById('math-completed').textContent = state.player.mathQuestionsAnswered;
-        document.getElementById('math-stars').textContent = Math.floor(state.player.totalStars / 2);
+        document.getElementById('math-stars').textContent = Math.floor(state.player.totalStars / 3);
 
         // Science progress
         const sciTotal = getTotalQuestions('science');
@@ -742,7 +753,18 @@ const App = (() => {
         document.getElementById('science-progress').style.width = `${Math.min(sciPct, 100)}%`;
         document.getElementById('science-progress-text').textContent = `${Math.min(sciPct, 100)}%`;
         document.getElementById('science-completed').textContent = state.player.scienceQuestionsAnswered;
-        document.getElementById('science-stars').textContent = Math.ceil(state.player.totalStars / 2);
+        document.getElementById('science-stars').textContent = Math.ceil(state.player.totalStars / 3);
+
+        // Arabic progress
+        const arabicTotal = getTotalQuestions('arabic');
+        const arabicPct = arabicTotal > 0 ? Math.round((state.player.arabicQuestionsAnswered / arabicTotal) * 100) : 0;
+        document.getElementById('arabic-progress').style.width = `${Math.min(arabicPct, 100)}%`;
+        document.getElementById('arabic-progress-text').textContent = `${Math.min(arabicPct, 100)}%`;
+        document.getElementById('arabic-completed').textContent = state.player.arabicQuestionsAnswered;
+        document.getElementById('arabic-stars').textContent = Math.ceil(state.player.totalStars / 3);
+
+        // Fix math stars for 3 subjects
+        document.getElementById('math-stars').textContent = Math.floor(state.player.totalStars / 3);
 
         renderAchievementsPreview();
     }

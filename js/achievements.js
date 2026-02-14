@@ -25,6 +25,13 @@ const AchievementsDB = [
         condition: (stats) => stats.scienceCorrect >= 10
     },
     {
+        id: 'arabic_master',
+        name: 'أديب العربية',
+        icon: '📖',
+        description: 'أجب على 10 أسئلة لغة عربية صحيحة',
+        condition: (stats) => stats.arabicCorrect >= 10
+    },
+    {
         id: 'perfect_round',
         name: 'جولة مثالية',
         icon: '⭐',
@@ -92,7 +99,7 @@ const AchievementsDB = [
         name: 'موسوعي',
         icon: '📚',
         description: 'العب في جميع المواضيع',
-        condition: (stats) => stats.topicsPlayed >= 6
+        condition: (stats) => stats.topicsPlayed >= 9
     },
     {
         id: 'daily_hero',
