@@ -77,11 +77,13 @@ const App = (() => {
         if (screen) {
             screen.classList.add('active');
             state.currentScreen = screenId;
+            Sound.transition();
         }
     }
 
     // ---- Subject Selection ----
     function selectSubject(subject) {
+        Sound.click();
         state.selectedSubject = subject;
         state.isDailyChallenge = false;
         renderTopics(subject);
@@ -120,6 +122,7 @@ const App = (() => {
 
     // ---- Topic Selection ----
     function selectTopic(topic) {
+        Sound.click();
         state.selectedTopic = topic;
         const topicData = QuestionsDB[state.selectedSubject].topics[topic];
         document.getElementById('difficulty-screen-title').textContent = topicData.name;
@@ -128,6 +131,7 @@ const App = (() => {
 
     // ---- Difficulty Selection ----
     function selectDifficulty(difficulty) {
+        Sound.select();
         state.selectedDifficulty = difficulty;
         startGame();
     }
@@ -284,6 +288,13 @@ const App = (() => {
             state.timerValue--;
             updateTimerDisplay(state.timerValue, maxTime);
 
+            // Timer sound effects
+            if (state.timerValue <= 5 && state.timerValue > 0) {
+                Sound.timerCritical();
+            } else if (state.timerValue <= 10 && state.timerValue > 5) {
+                Sound.timerTick();
+            }
+
             if (state.timerValue <= 0) {
                 clearInterval(state.timerInterval);
                 if (!state.answered) {
@@ -316,6 +327,7 @@ const App = (() => {
     }
 
     function timeUp() {
+        Sound.timeUp();
         state.answered = true;
         state.currentStreak = 0;
         state.questionResults.push('wrong');
@@ -338,6 +350,7 @@ const App = (() => {
     // ---- Answer Selection ----
     function selectAnswer(index) {
         if (state.answered) return;
+        Sound.select();
         state.answered = true;
         clearInterval(state.timerInterval);
 
@@ -357,6 +370,14 @@ const App = (() => {
             state.correctAnswers++;
             state.currentStreak++;
             state.questionResults.push('correct');
+
+            // Play correct sound, streak sound for 3+ streak
+            setTimeout(() => {
+                Sound.correct();
+                if (state.currentStreak >= 3) {
+                    setTimeout(() => Sound.streak(), 300);
+                }
+            }, 150);
 
             const diff = q.difficulty || state.selectedDifficulty;
             let xp = XP_PER_QUESTION[diff];
@@ -405,6 +426,7 @@ const App = (() => {
             const messages = ['أحسنت! 🎉', 'ممتاز! 👏', 'رائع! 🌟', 'صحيح! ✅', 'عبقري! 💡'];
             showFeedback(true, messages[Math.floor(Math.random() * messages.length)], q.explanation);
         } else {
+            setTimeout(() => Sound.wrong(), 150);
             state.wrongAnswers++;
             state.currentStreak = 0;
             state.questionResults.push('wrong');
@@ -431,6 +453,7 @@ const App = (() => {
     // ---- Skip Question ----
     function skipQuestion() {
         if (state.answered) return;
+        Sound.skip();
         state.answered = true;
         clearInterval(state.timerInterval);
 
@@ -454,6 +477,7 @@ const App = (() => {
     // ---- Show Hint ----
     function showHint() {
         if (state.hintUsed || state.answered) return;
+        Sound.hint();
         state.hintUsed = true;
 
         const q = state.questions[state.currentQuestion];
@@ -487,6 +511,7 @@ const App = (() => {
 
     // ---- Next Question ----
     function nextQuestion() {
+        Sound.click();
         state.currentQuestion++;
         if (state.currentQuestion >= state.questions.length) {
             endGame();
@@ -528,10 +553,23 @@ const App = (() => {
         }
 
         // Level up check
-        checkLevelUp();
+        const leveled = checkLevelUp();
 
         // Check achievements
         const newAchievements = checkAchievements();
+
+        // Play end-of-game sounds
+        if (accuracy >= 60) {
+            Sound.victory();
+        } else {
+            Sound.consolation();
+        }
+        if (leveled) {
+            setTimeout(() => Sound.levelUp(), 800);
+        }
+        if (newAchievements.length > 0) {
+            setTimeout(() => Sound.achievement(), leveled ? 1800 : 800);
+        }
 
         // Update results screen
         document.getElementById('result-correct').textContent = `${state.correctAnswers}/${state.questions.length}`;
@@ -544,7 +582,10 @@ const App = (() => {
         starEls.forEach((star, i) => {
             star.classList.remove('active');
             if (i < stars) {
-                setTimeout(() => star.classList.add('active'), (i + 1) * 300);
+                setTimeout(() => {
+                    star.classList.add('active');
+                    Sound.star();
+                }, (i + 1) * 300);
             }
         });
 
@@ -718,6 +759,7 @@ const App = (() => {
 
     // ---- Daily Challenge ----
     function startDailyChallenge() {
+        Sound.click();
         state.isDailyChallenge = true;
         state.selectedSubject = null;
         state.selectedTopic = null;
@@ -727,6 +769,7 @@ const App = (() => {
 
     // ---- Play Again ----
     function playAgain() {
+        Sound.click();
         if (state.isDailyChallenge) {
             startDailyChallenge();
         } else {
@@ -756,6 +799,25 @@ const App = (() => {
         document.getElementById('feedback-overlay').classList.remove('active');
         updateHomeUI();
         showScreen('home-screen');
+    }
+
+    // ---- Sound Toggle ----
+    function toggleSound() {
+        const enabled = Sound.toggle();
+        const btn = document.getElementById('sound-toggle');
+        const iconOn = document.getElementById('sound-icon-on');
+        const iconOff = document.getElementById('sound-icon-off');
+
+        if (enabled) {
+            btn.classList.remove('muted');
+            iconOn.style.display = '';
+            iconOff.style.display = 'none';
+            Sound.click();
+        } else {
+            btn.classList.add('muted');
+            iconOn.style.display = 'none';
+            iconOff.style.display = '';
+        }
     }
 
     // ---- Persistence ----
@@ -830,6 +892,7 @@ const App = (() => {
         nextQuestion,
         playAgain,
         confirmExit,
-        exitGame
+        exitGame,
+        toggleSound
     };
 })();

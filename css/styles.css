@@ -245,6 +245,27 @@ body {
     height: 20px;
 }
 
+/* Sound Toggle */
+.sound-toggle {
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 6px 10px;
+}
+
+.sound-toggle svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--accent);
+}
+
+.sound-toggle:hover {
+    background: var(--bg-card-hover);
+}
+
+.sound-toggle.muted {
+    opacity: 0.5;
+}
+
 .btn-link {
     background: none;
     border: none;
